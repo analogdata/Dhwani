@@ -31,7 +31,7 @@ Everything to paste into the developer dashboard, plus a checklist. The extensio
 >
 > The voice is Phonon 31m, an open-source model (Apache-2.0) from Gradium, downloaded once from Hugging Face (about 65 MB) and cached by your browser. Reading aloud is English only; other languages use your browser's voices.
 >
-> Open source: <your GitHub link>
+> Open source: https://github.com/analogdata/Dhwani
 
 **Single purpose (required field):**
 > Read selected text, web pages and PDFs aloud using an on-device voice model.

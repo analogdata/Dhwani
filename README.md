@@ -73,8 +73,8 @@ For **reading aloud**, Dhwani uses Phonon 31m, downloaded once and cached by the
 You need Chrome (or another Chromium browser) **119 or newer**, and Node.js 18+ to build.
 
 ```bash
-git clone https://github.com/<your-username>/dhwani.git
-cd dhwani
+git clone https://github.com/analogdata/Dhwani.git
+cd Dhwani
 npm install
 npm run build
 ```

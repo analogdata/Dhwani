@@ -40,4 +40,4 @@ We do not sell, share or transfer user data to anyone, and we do not use it for 
 
 ## Changes and contact
 
-If this policy changes, the date above will change. Questions: open an issue on the project's GitHub page, or email <your-email>.
+If this policy changes, the date above will change. Questions: open an issue on the project's GitHub page, or email rajathkumarks@gmail.com.

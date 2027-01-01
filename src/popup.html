@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="popup.css"><title>Dhwani</title></head>
+<body>
+  <header>
+    <img src="icons/48.png" width="28" height="28" alt="">
+    <h1>Dhwani</h1>
+    <span class="pill">Free · Open source</span>
+  </header>
+
+  <button id="read" class="btn-brand">Read selected text</button>
+  <button id="readPage" class="btn-ghost wide">Read this page</button>
+  <button id="openPdf" class="btn-ghost wide">Open a PDF in the reader…</button>
+  <details id="pasteBox"><summary>Paste text to read (PDFs, canvas readers)</summary><textarea id="pasteText" rows="4" placeholder="Paste text here…"></textarea><button id="readPaste" class="btn-ghost wide">Read pasted text</button></details>
+  <div class="row">
+    <button id="prev" class="btn-ghost icon" title="Previous sentence" disabled>⏮</button>
+    <button id="pause" class="btn-ghost" disabled>Pause</button>
+    <button id="stop" class="btn-ghost" disabled>Stop</button>
+    <button id="next" class="btn-ghost icon" title="Next sentence (Alt+Shift+N)" disabled>⏭</button>
+  </div>
+
+  <div id="status" class="status" aria-live="polite">Ready</div>
+  <button id="retry" class="link" hidden>Retry voice model download</button>
+  <div class="bar" id="barWrap" hidden><div id="bar"></div></div>
+
+  <label>Voice engine</label>
+  <div class="seg" id="engine">
+    <button data-v="phonon">Phonon (neural)</button>
+    <button data-v="browser">Browser voice</button>
+  </div>
+
+  <div id="phononOnly">
+    <label for="voice">Voice</label>
+    <select id="voice"><option value="default">Default voice</option></select>
+    <div class="row"><button id="preview" class="btn-ghost">Preview voice</button><span id="vcount" class="hint"></span></div>
+    <div id="modelOk" class="ok" hidden><span class="tick">✓</span> Voice model downloaded</div>
+    <button id="preload" class="link">Download the voice model now (~65 MB, once)</button>
+    <button id="clearCache" class="link" hidden>Remove the downloaded voice model</button>
+  </div>
+
+  <label for="speed">Speed <b id="speedVal">1.0×</b></label>
+  <input id="speed" type="range" min="0.6" max="1.6" step="0.1" value="1">
+
+  <label class="check"><input type="checkbox" id="floating"> Floating button next to selected text</label>
+  <label class="check sub" id="siteRow" hidden><input type="checkbox" id="siteOff"> <span id="siteLabel">Hide on this site</span></label>
+  <div class="hint2" id="floatNote" hidden></div>
+
+  <footer>
+    Select text, then <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>R</kbd> or right-click → <b>Read aloud</b>. Next sentence: <kbd>Alt</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd>.<br>
+    Phonon 31m (Apache-2.0) runs on your device. The model downloads once; after that nothing you read leaves your computer.
+  </footer>
+  <script type="module" src="popup.js"></script>
+</body></html>

@@ -1,0 +1,32 @@
+{
+  "name": "dhwani",
+  "version": "1.0.0",
+  "description": "Chrome extension: read web pages and PDFs aloud with the on-device Phonon voice model. Free and open source.",
+  "main": "index.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "package": "node build.mjs && cd extension && zip -r ../dhwani.zip . -x '*.DS_Store'",
+    "test": "node tests/check.mjs && node tests/content.test.cjs"
+  },
+  "keywords": [
+    "chrome-extension",
+    "text-to-speech",
+    "tts",
+    "phonon",
+    "webassembly",
+    "open-source"
+  ],
+  "author": "Rajath Kumar K S",
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "jsdom": "^31.3.0"
+  },
+  "dependencies": {
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "phonon-tts": "^0.8.5"
+  },
+  "private": true,
+  "type": "module"
+}

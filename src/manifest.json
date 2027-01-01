@@ -1,0 +1,79 @@
+{
+  "manifest_version": 3,
+  "name": "Dhwani - Read Aloud",
+  "short_name": "Dhwani",
+  "version": "1.0.0",
+  "description": "Read any page or PDF aloud with a private on-device AI voice. Free, open source, no accounts.",
+  "minimum_chrome_version": "119",
+  "permissions": [
+    "contextMenus",
+    "activeTab",
+    "scripting",
+    "offscreen",
+    "storage",
+    "tts"
+  ],
+  "host_permissions": [
+    "https://huggingface.co/*",
+    "https://*.huggingface.co/*",
+    "https://*.hf.co/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Dhwani",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png",
+      "48": "icons/48.png",
+      "128": "icons/128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "commands": {
+    "read-selection": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "Read the selected text aloud (press again with nothing selected to stop)"
+    },
+    "toggle-pause": {
+      "suggested_key": {
+        "default": "Alt+Shift+P"
+      },
+      "description": "Pause or resume reading"
+    },
+    "next-sentence": {
+      "suggested_key": {
+        "default": "Alt+Shift+N"
+      },
+      "description": "Skip to the next sentence"
+    },
+    "prev-sentence": {
+      "description": "Go back to the previous sentence"
+    },
+    "read-page": {
+      "description": "Read the main text of the page aloud"
+    }
+  },
+  "cross_origin_embedder_policy": {
+    "value": "require-corp"
+  },
+  "cross_origin_opener_policy": {
+    "value": "same-origin"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'"
+  },
+  "optional_host_permissions": [
+    "<all_urls>"
+  ]
+}

@@ -1,0 +1,6 @@
+node_modules/
+extension/
+.broken-*
+*.zip
+.DS_Store
+_dictation-seed-for-standalone-app/

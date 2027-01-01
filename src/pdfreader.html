@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Dhwani · PDF</title>
+<link rel="stylesheet" href="pdfjs/pdf_viewer.css"><link rel="stylesheet" href="pdfreader.css"></head>
+<body class="tool-select">
+<div id="top">
+  <header class="bar">
+    <div class="left">
+      <button id="menuBtn" class="ib" data-ic="menu" title="Menu"></button>
+      <span id="title" class="title">PDF</span>
+    </div>
+    <div class="mid">
+      <div class="grp pg"><input id="pageNum" type="text" inputmode="numeric" value="1" aria-label="Page number"><span class="of">/ <span id="pageTotal">–</span></span></div>
+      <span class="vsep"></span>
+      <div class="grp">
+        <button id="zoomOut" class="ib" data-ic="minus" title="Zoom out"></button>
+        <span id="zoomLbl" class="zoom">100%</span>
+        <button id="zoomIn" class="ib" data-ic="plus" title="Zoom in"></button>
+        <button id="fit" class="ib" data-ic="fit" title="Fit to width"></button>
+      </div>
+      <span class="vsep"></span>
+      <div class="grp" id="tools">
+        <button class="ib tool on" data-tool="select" data-ic="cursor" title="Select text (and read it)"></button>
+        <button class="ib tool" data-tool="hl" data-ic="highlight" title="Highlight selected text"></button>
+        <button class="ib tool" data-tool="ul" data-ic="underline" title="Underline selected text"></button>
+        <button class="ib tool" data-tool="st" data-ic="strike" title="Strike through selected text"></button>
+        <button class="ib tool" data-tool="pen" data-ic="pen" title="Pen (draw freehand)"></button>
+        <button class="ib tool" data-tool="marker" data-ic="marker" title="Marker (wide, see-through)"></button>
+        <button class="ib tool" data-tool="arrow" data-ic="arrow" title="Arrow (drag a straight arrow; hold Shift to snap the angle)"></button>
+        <button class="ib tool" data-tool="farrow" data-ic="farrow" title="Free arrow (draw any curve, the arrowhead is added at the end)"></button>
+        <button class="ib tool" data-tool="rect" data-ic="rect" title="Rectangle (hold Shift for a square)"></button>
+        <button class="ib tool" data-tool="square" data-ic="square" title="Square"></button>
+        <button class="ib tool" data-tool="ellipse" data-ic="ellipse" title="Ellipse (hold Shift for a circle)"></button>
+        <button class="ib tool" data-tool="circle" data-ic="circle" title="Circle"></button>
+        <button class="ib tool" data-tool="text" data-ic="text" title="Text note (click the page)"></button>
+        <button class="ib tool" data-tool="eraser" data-ic="eraser" title="Eraser (click an annotation)"></button>
+      </div>
+      <span class="vsep"></span>
+      <div class="grp">
+        <button id="undo" class="ib" data-ic="undo" title="Undo" disabled></button>
+        <button id="redo" class="ib" data-ic="redo" title="Redo" disabled></button>
+        <button id="clear" class="ib" data-ic="trash" title="Clear all annotations"></button>
+      </div>
+    </div>
+    <div class="right">
+      <span id="status" class="status">Ready</span>
+      <button id="prev" class="ib" data-ic="prev" title="Previous sentence" disabled></button>
+      <button id="pause" class="ib play" data-ic="play" title="Read selection, or from this page"></button>
+      <button id="stop" class="ib" data-ic="stop" title="Stop" disabled></button>
+      <button id="next" class="ib" data-ic="next" title="Next sentence" disabled></button>
+    </div>
+  </header>
+  <div id="opts" class="opts" hidden>
+    <span id="swatches" class="grp" title="Colour"></span>
+    <label id="sizeBox" class="size">Thickness <input id="width" type="range" min="1" max="10" step="1" value="3"></label>
+    <label id="textBox" class="size" hidden>Text size <input id="textSize" type="range" min="8" max="72" step="1" value="16"><span id="textSizeVal" class="val">16</span></label>
+  </div>
+</div>
+<div id="menu" class="menu" hidden>
+  <label class="mi">Open PDF…<input id="file" type="file" accept="application/pdf" hidden></label>
+  <button id="readSel" class="mi">Read selected text</button>
+  <button id="readHere" class="mi">Read from this page</button>
+  <button id="readAll" class="mi">Read whole PDF</button>
+  <button id="export" class="mi">Save annotated PDF</button>
+</div>
+<div id="empty" class="empty">Drop a PDF here, or open the menu and choose <b>Open PDF…</b><br><small>Text in the PDF becomes selectable, so you can select it, read it aloud, highlight it and draw on it. Scanned PDFs (pictures of text) have no text to select, but you can still draw on them.</small></div>
+<div id="pages" class="pdfViewer"></div>
+<script src="content.js"></script>
+<script type="module" src="pdfreader.js"></script>
+</body></html>
